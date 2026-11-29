@@ -1,0 +1,17 @@
+{
+  "name": "cyberguard-x",
+  "version": "1.0.0",
+  "description": "CYBERGUARD X — Offline Cybersecurity Platform",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build-www.js",
+    "cap:init": "npm run build && npx cap add android && npx cap sync android",
+    "cap:sync": "npm run build && npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/cli": "^6.0.0",
+    "@capacitor/core": "^6.0.0"
+  }
+}

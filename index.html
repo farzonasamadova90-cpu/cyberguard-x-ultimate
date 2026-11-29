@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080b16">
+    <title>CYBERGUARD X — Next-Gen Cyber Defense</title>
+    <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="style.css">
+    <script>
+        (function() {
+            try {
+                const t = localStorage.getItem("cg_theme");
+                if (t === "light") document.documentElement.setAttribute("data-theme", "light");
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon">C</div>
+            <div>
+                <h1>CYBERGUARD <span>X</span></h1>
+                <small>ULTIMATE EDITION</small>
+            </div>
+        </div>
+
+        <!-- Ранг пользователя (геймификация) -->
+        <div class="rank-card" id="userRankCard">
+            <div class="rank-top">
+                <span class="rank-badge-icon" id="rankIcon">🛡️</span>
+                <div>
+                    <small data-i18n="yourRank">YOUR CYBER RANK</small>
+                    <strong id="rankTitle">Cyber Cadet</strong>
+                </div>
+            </div>
+            <div class="rank-bar"><div id="rankProgressFill"></div></div>
+            <div class="rank-meta">
+                <span id="rankXp">0 XP</span>
+                <span id="badgeCount">0 / 6 🏅</span>
+            </div>
+        </div>
+
+        <div class="nav-label" data-i18n="workspace">WORKSPACE</div>
+
+        <nav id="navigation">
+            <button class="nav-item active" data-page="dashboardPage">
+                <span aria-hidden="true">▦</span><span data-i18n="dashboard">Dashboard</span>
+            </button>
+            <button class="nav-item" data-page="simulatorPage">
+                <span aria-hidden="true">🎭</span><span data-i18n="simulator">Scam Simulator</span>
+                <span class="nav-hot">LIVE</span>
+            </button>
+            <button class="nav-item" data-page="trainerPage">
+                <span aria-hidden="true">☎</span><span data-i18n="trainer">Scam Trainer</span>
+            </button>
+            <button class="nav-item" data-page="scannerPage">
+                <span aria-hidden="true">⌕</span><span data-i18n="scanner">Smart Scanner</span>
+            </button>
+            <button class="nav-item" data-page="radarPage">
+                <span aria-hidden="true">◎</span><span data-i18n="radar">Threat Radar</span>
+            </button>
+            <button class="nav-item" data-page="phishingPage">
+                <span aria-hidden="true">⚑</span><span data-i18n="phishing">Phishing Detector</span>
+            </button>
+            <button class="nav-item" data-page="messengerPage">
+                <span aria-hidden="true">✉</span><span data-i18n="messenger">Messenger Shield</span>
+            </button>
+            <button class="nav-item" data-page="paymentPage">
+                <span aria-hidden="true">¤</span><span data-i18n="payment">Payment Check</span>
+            </button>
+            <button class="nav-item" data-page="fortressPage">
+                <span aria-hidden="true">⬡</span><span data-i18n="fortress">Digital Fortress</span>
+            </button>
+            <button class="nav-item" data-page="cryptoLabPage">
+                <span aria-hidden="true">🔐</span><span data-i18n="cryptoLab">Stego & Deepfake Lab</span>
+            </button>
+            <button class="nav-item" data-page="wirelessPage">
+                <span aria-hidden="true">📶</span><span data-i18n="wirelessShield">Wi-Fi & Bluetooth</span>
+            </button>
+            <button class="nav-item" data-page="academyPage">
+                <span aria-hidden="true">▤</span><span data-i18n="academy">Cyber Academy</span>
+            </button>
+            <button class="nav-item" data-page="assistantPage">
+                <span aria-hidden="true">✧</span><span data-i18n="assistant">Cyber Assistant</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="system-card">
+                <span class="status-dot"></span>
+                <div>
+                    <strong data-i18n="systemOnline">System online</strong>
+                    <small data-i18n="localMode">Local offline mode</small>
+                </div>
+                <button id="soundToggle" class="icon-mini-btn" type="button" title="Sound FX">🔊</button>
+            </div>
+            <div class="lang-switch" role="group" aria-label="Language / Язык / Забон">
+                <button data-lang="ru" lang="ru" title="Русский">RU</button>
+                <button data-lang="tj" lang="tg" title="Тоҷикӣ">TJ</button>
+                <button data-lang="en" lang="en" title="English">EN</button>
+            </div>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">CYBERGUARD X / <span id="currentSection">DASHBOARD</span></div>
+                <h2 id="pageTitle">Security Overview</h2>
+            </div>
+            <div class="topbar-right">
+                <button id="themeToggle" class="theme-toggle-btn" type="button" aria-label="Switch theme">
+                    <span id="themeIcon">☀️</span>
+                    <span id="themeLabel" data-i18n="themeLight">Light</span>
+                </button>
+                <span class="online-indicator"></span>
+                <span data-i18n="protectedSession">Protected local session</span>
+                <div class="avatar">X</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboardPage" class="page active">
+            <div class="welcome-banner">
+                <div>
+                    <span class="eyebrow" data-i18n="welcomeLabel">CYBER SECURITY CENTER</span>
+                    <h2 data-i18n="welcomeTitle">Your digital world, protected.</h2>
+                    <p data-i18n="welcomeText">Explore your security tools, test your reflexes against live scam simulations, and earn your Cyber Defender certificate.</p>
+                    <div class="banner-btns">
+                        <button class="primary-button" data-go="simulatorPage" data-i18n="startSimBtn">🎭 Try Scam Simulator →</button>
+                        <button class="secondary-button" data-go="scannerPage" data-i18n="startScan">Start a scan →</button>
+                    </div>
+                </div>
+                <div class="welcome-art" aria-hidden="true">⬡</div>
+            </div>
+
+            <!-- Достижения / Badges -->
+            <div class="panel achievements-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3 data-i18n="achievementsTitle">Cyber Defender Achievements</h3>
+                        <p data-i18n="achievementsSub">Complete checks, spot traps and unlock badges</p>
+                    </div>
+                    <button id="resetAllProgress" class="text-button danger-link" type="button" data-i18n="resetProgress">Reset all data</button>
+                </div>
+                <div id="badgesGrid" class="badges-grid"></div>
+            </div>
+
+            <div class="section-heading metrics-heading">
+                <h3 data-i18n="securityMetrics">Security metrics</h3>
+                <span class="muted" data-i18n="localStatistics">Local browser statistics</span>
+            </div>
+
+            <div class="metric-grid">
+                <div class="metric-card">
+                    <div class="metric-icon cyan" aria-hidden="true">⌕</div>
+                    <span data-i18n="totalScans">Total checks</span>
+                    <strong id="scanCount">0</strong>
+                    <small data-i18n="urlChecks">Links, messages and payments checked</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon red" aria-hidden="true">⚑</div>
+                    <span data-i18n="suspiciousSignals">Suspicious signals</span>
+                    <strong id="threatCount">0</strong>
+                    <small data-i18n="flaggedChecks">Checks with warning signals</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon purple" aria-hidden="true">▤</div>
+                    <span data-i18n="academyProgress">Academy progress</span>
+                    <strong id="academyProgress">0%</strong>
+                    <small data-i18n="quizCompletion">Best quiz result</small>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon green" aria-hidden="true">⬡</div>
+                    <span data-i18n="securityTools">Security tools</span>
+                    <strong id="toolCount">12</strong>
+                    <small data-i18n="availableModules">Available modules</small>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3 data-i18n="activityOverview">Activity overview</h3>
+                            <p data-i18n="lastSevenDays">Checks over the last 7 days</p>
+                        </div>
+                        <div class="chart-legend">
+                            <span><i class="legend-line"></i><span data-i18n="legendChecks">Checks</span></span>
+                            <span><i class="legend-dot critical"></i><span data-i18n="legendRisky">With warnings</span></span>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="activityChart" height="200" role="img" aria-label="Activity chart"></canvas>
+                        <div id="chartTooltip" class="chart-tooltip hidden"></div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3 data-i18n="quickActions">Quick actions</h3>
+                            <p data-i18n="chooseTool">Choose a security tool</p>
+                        </div>
+                    </div>
+                    <button class="quick-action" data-go="simulatorPage">🎭 <span data-i18n="qaSimulator">Live Social Engineering Simulator</span> <b>→</b></button>
+                    <button class="quick-action" data-go="scannerPage">⌕ <span data-i18n="checkUrl">Check a URL</span> <b>→</b></button>
+                    <button class="quick-action" data-go="messengerPage">✉ <span data-i18n="qaMessenger">Messenger chat check</span> <b>→</b></button>
+                    <button class="quick-action" data-go="paymentPage">¤ <span data-i18n="qaPayment">Check a transfer before paying</span> <b>→</b></button>
+                    <button class="quick-action" data-go="cryptoLabPage">🔐 <span data-i18n="qaCryptoLab">Steganography & Deepfake Lab</span> <b>→</b></button>
+                    <button class="quick-action" data-go="wirelessPage">📶 <span data-i18n="qaWireless">Wi-Fi & Bluetooth Shield</span> <b>→</b></button>
+                    <button class="quick-action" data-go="academyPage">▤ <span data-i18n="learnSecurity">Learn security</span> <b>→</b></button>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3 data-i18n="recentActivity">Recent activity</h3>
+                        <p data-i18n="recentActivityDescription">Your latest local checks</p>
+                    </div>
+                </div>
+                <div id="recentActivity" class="activity-list"></div>
+            </div>
+        </section>
+
+        <!-- LIVE SCAM SIMULATOR (WOW-ФИЧА ДЛЯ ЖЮРИ!) -->
+        <section id="simulatorPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="simTitle">Live Social Engineering Simulator</h2>
+                    <p data-i18n="simSubtitle">Interactive roleplay: can you resist psychological pressure from a real scammer?</p>
+                </div>
+                <span class="tag cyan-tag">INTERACTIVE ROLEPLAY</span>
+            </div>
+
+            <div class="sim-scenarios sim-scenarios-5" id="simScenarios">
+                <button class="sim-card active" data-sim="0">
+                    <span class="sim-emoji">📞</span>
+                    <div>
+                        <strong data-i18n="sim0Title">“Bank Security Call”</strong>
+                        <small data-i18n="sim0Desc">Urgent call about a suspicious transfer & SMS code</small>
+                    </div>
+                </button>
+                <button class="sim-card" data-sim="1">
+                    <span class="sim-emoji">💬</span>
+                    <div>
+                        <strong data-i18n="sim1Title">“Hacked Friend in Telegram”</strong>
+                        <small data-i18n="sim1Desc">A close friend asks to vote or lend 1500 TJS urgently</small>
+                    </div>
+                </button>
+                <button class="sim-card" data-sim="2">
+                    <span class="sim-emoji">🎁</span>
+                    <div>
+                        <strong data-i18n="sim2Title">“Fake Prize & Commission”</strong>
+                        <small data-i18n="sim2Desc">You won a smartphone — just pay a small delivery fee</small>
+                    </div>
+                </button>
+                <button class="sim-card" data-sim="3">
+                    <span class="sim-emoji">📡</span>
+                    <div>
+                        <strong data-i18n="sim3Title">“SIM Card Expiration”</strong>
+                        <small data-i18n="sim3Desc">Fake mobile operator asks for SMS code to extend SIM</small>
+                    </div>
+                </button>
+                <button class="sim-card" data-sim="4">
+                    <span class="sim-emoji">🖥️</span>
+                    <div>
+                        <strong data-i18n="sim4Title">“Install AnyDesk Support”</strong>
+                        <small data-i18n="sim4Desc">Scammer asks for remote screen access to “fix” your account</small>
+                    </div>
+                </button>
+            </div>
+
+            <div class="panel sim-arena">
+                <div class="sim-topbar">
+                    <div class="sim-caller">
+                        <span class="status-dot red-dot"></span>
+                        <strong id="simCallerName">+992 90 000-11-22 (Служба безопасности)</strong>
+                    </div>
+                    <div class="sim-meters">
+                        <button id="simTimerToggle" class="chip" type="button" title="Toggle pressure timer">⏱ 20s</button>
+                        <span class="tag" id="simStressLabel">⏱ STRESS: LOW</span>
+                        <span class="tag cyan-tag" id="simScoreLabel">SAFETY: 100%</span>
+                    </div>
+                </div>
+
+                <div id="simChatFeed" class="sim-feed"></div>
+                <div id="simChoices" class="sim-choices"></div>
+                <div id="simDebrief" class="result-box wide hidden"></div>
+            </div>
+        </section>
+
+        <!-- SMART SCANNER -->
+        <section id="scannerPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="scannerTitle">Smart Scanner</h2>
+                    <p data-i18n="scannerSubtitle">Analyze URL characteristics using local checks.</p>
+                </div>
+                <span class="tag cyan-tag">SCANNER 4.0</span>
+            </div>
+
+            <div class="panel scanner-panel">
+                <div class="scanner-symbol" aria-hidden="true">⌕</div>
+                <h3 data-i18n="urlAnalysis">URL security analysis</h3>
+                <p data-i18n="urlAnalysisText">Enter a website address to check for suspicious characteristics.</p>
+
+                <div class="input-row">
+                    <label for="urlInput" class="sr-only" data-i18n="urlAnalysis">URL security analysis</label>
+                    <input id="urlInput" type="text" placeholder="https://example.com" data-i18n-placeholder="urlPlaceholder" autocomplete="off" spellcheck="false">
+                    <button id="scanButton" class="primary-button" data-i18n="analyze">Analyze URL</button>
+                </div>
+
+                <div class="qr-upload-bar">
+                    <label for="qrFileInput" class="chip qr-chip" data-i18n="qrUploadBtn">📷 Scan QR-code image</label>
+                    <input id="qrFileInput" type="file" accept="image/*" class="sr-only">
+                    <span id="qrStatusText" class="muted"></span>
+                </div>
+
+                <div class="examples">
+                    <span class="muted" data-i18n="examples">Examples:</span>
+                    <button class="chip" data-url="https://аlif.tj/login">аlif.tj/login</button>
+                    <button class="chip" data-url="https://a1if-tj.top/verify">a1if-tj.top</button>
+                    <button class="chip" data-url="https://google.com/url?q=http://eskhata-verify.xyz">google.com?q=…</button>
+                    <button class="chip" data-url="bit.ly/bonus-tj">bit.ly/bonus-tj</button>
+                    <button class="chip" data-url="http://eskhata-online.com/app/eskhata.apk">eskhata-online.com/….apk</button>
+                    <button class="chip" data-url="https://google.com">google.com</button>
+                </div>
+
+                <div id="scanResult" class="result-box hidden" aria-live="polite"></div>
+                <p class="disclaimer" data-i18n="scannerDisclaimer">This tool uses local heuristics. It does not visit websites or verify their actual safety.</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3 data-i18n="scanHistory">Scan history</h3>
+                    <button id="clearHistory" class="text-button" data-i18n="clearHistory">Clear history</button>
+                </div>
+                <div id="scanHistoryList" class="activity-list"></div>
+            </div>
+        </section>
+
+        <!-- THREAT RADAR -->
+        <section id="radarPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="radarTitle">Threat Radar</h2>
+                    <p data-i18n="radarSubtitle">Threats found in your link, message, messenger and payment checks.</p>
+                </div>
+                <span class="radar-status"><span class="status-dot"></span><span data-i18n="radarActive">SYSTEM ACTIVE</span></span>
+            </div>
+
+            <div class="radar-layout">
+                <div class="panel radar-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h3 data-i18n="globalRadar">THREAT RADAR</h3>
+                            <p id="radarMode">DEMO MODE</p>
+                        </div>
+                        <span class="tag cyan-tag">RADAR 4.2</span>
+                    </div>
+
+                    <div class="radar-screen">
+                        <div class="radar-grid">
+                            <div class="radar-ring ring-one"></div>
+                            <div class="radar-ring ring-two"></div>
+                            <div class="radar-ring ring-three"></div>
+                            <div class="radar-cross horizontal"></div>
+                            <div class="radar-cross vertical"></div>
+                            <div class="radar-sweep"></div>
+                            <div class="radar-center"></div>
+                            <div id="radarPoints"></div>
+                        </div>
+                    </div>
+
+                    <div class="radar-legend">
+                        <span><i class="legend-dot critical"></i><span data-i18n="critical">Critical</span></span>
+                        <span><i class="legend-dot high"></i><span data-i18n="high">High</span></span>
+                        <span><i class="legend-dot medium"></i><span data-i18n="medium">Medium</span></span>
+                        <span><i class="legend-dot low"></i><span data-i18n="low">Low</span></span>
+                    </div>
+
+                    <p class="disclaimer" data-i18n="radarDisclaimer">Points are your own risky checks. When there are none, illustrative demo signals are shown.</p>
+                </div>
+
+                <div class="radar-stats">
+                    <div class="metric-card">
+                        <span data-i18n="totalSignals">Total signals</span>
+                        <strong id="radarTotal">00</strong>
+                        <small data-i18n="demoSignals">Threats found</small>
+                    </div>
+                    <div class="metric-card">
+                        <span data-i18n="criticalThreats">Critical</span>
+                        <strong class="red-text" id="radarCritical">00</strong>
+                        <small data-i18n="criticalLevel">Critical level</small>
+                    </div>
+                    <div class="metric-card">
+                        <span data-i18n="highThreats">High risk</span>
+                        <strong class="orange-text" id="radarHigh">00</strong>
+                        <small data-i18n="highLevel">High level</small>
+                    </div>
+                    <div class="metric-card">
+                        <span data-i18n="mediumThreats">Medium risk</span>
+                        <strong class="yellow-text" id="radarMedium">00</strong>
+                        <small data-i18n="mediumLevel">Medium level</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading radar-events-header">
+                    <div>
+                        <h3 data-i18n="detectedEvents">Detected signals</h3>
+                        <p id="radarNote"></p>
+                    </div>
+                    <label for="radarFilter" class="sr-only" data-i18n="filterAll">All levels</label>
+                    <select id="radarFilter">
+                        <option value="all" data-i18n="filterAll">All levels</option>
+                        <option value="critical" data-i18n="filterCritical">Critical</option>
+                        <option value="high" data-i18n="filterHigh">High</option>
+                        <option value="medium" data-i18n="filterMedium">Medium</option>
+                        <option value="low" data-i18n="filterLow">Low</option>
+                    </select>
+                </div>
+                <div id="radarEvents" class="radar-events"></div>
+            </div>
+        </section>
+
+        <!-- DIGITAL FORTRESS -->
+        <section id="fortressPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="fortressTitle">Digital Fortress</h2>
+                    <p data-i18n="fortressSubtitle">Learn the basics of account protection.</p>
+                </div>
+            </div>
+
+            <div class="panel password-panel">
+                <div class="scanner-symbol" aria-hidden="true">⬡</div>
+                <h3 data-i18n="passwordAnalyzer">Password strength estimator</h3>
+                <p data-i18n="passwordAnalyzerText">Use a fictional sample password to see how the estimator works.</p>
+                <label for="passwordInput" class="sr-only" data-i18n="passwordAnalyzer">Password strength estimator</label>
+                <div class="password-field">
+                    <input id="passwordInput" type="password" placeholder="Enter a sample password" data-i18n-placeholder="passwordPlaceholder" autocomplete="off" spellcheck="false">
+                    <button id="togglePassword" class="text-button" type="button" data-i18n="show">Show</button>
+                </div>
+                <div class="pw-generator-bar">
+                    <button id="generatePassphrase" class="chip" type="button" data-i18n="genPassphrase">✨ Generate strong passphrase</button>
+                    <button id="copyPassword" class="chip hidden" type="button" data-i18n="copyBtn">📋 Copy</button>
+                </div>
+                <div class="password-meter"><div id="passwordMeter"></div></div>
+                <div id="passwordFeedback" class="password-feedback" aria-live="polite">Enter a sample password to begin.</div>
+                <div id="passwordTime" class="password-time"></div>
+                <div id="passwordAttackMatrix" class="pw-attack-matrix hidden"></div>
+                <ul id="passwordIssues" class="pw-issues"></ul>
+                <p class="disclaimer" data-i18n="passwordDisclaimer">Never enter or share your real password here. This is a local educational estimator.</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3 data-i18n="securityChecklist">Security checklist</h3>
+                    <div class="header-actions">
+                        <span id="checklistProgress" class="tag">0 / 5</span>
+                        <button id="exportChecklist" class="text-button" type="button" data-i18n="exportMemo">↓ Download memo (.txt)</button>
+                        <button id="exportVisualReport" class="text-button" type="button" data-i18n="exportReport">📊 Security Report (PNG)</button>
+                    </div>
+                </div>
+                <div class="checklist">
+                    <label><input type="checkbox" class="security-check"><span data-i18n="check1">I use unique passwords for important accounts.</span></label>
+                    <label><input type="checkbox" class="security-check"><span data-i18n="check2">I enable two-factor authentication.</span></label>
+                    <label><input type="checkbox" class="security-check"><span data-i18n="check3">I install software updates.</span></label>
+                    <label><input type="checkbox" class="security-check"><span data-i18n="check4">I check links before opening them.</span></label>
+                    <label><input type="checkbox" class="security-check"><span data-i18n="check5">I keep backups of important files.</span></label>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHISHING DETECTOR -->
+        <section id="phishingPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="phishingTitle">Phishing Detector</h2>
+                    <p data-i18n="phishingSubtitle">Checks SMS, messages and links in Russian, Tajik, Uzbek and English.</p>
+                </div>
+                <span class="tag cyan-tag">RU · TJ · UZ · EN</span>
+            </div>
+
+            <div class="panel">
+                <h3 data-i18n="messageAnalyzer">Message analyzer</h3>
+                <p class="muted" data-i18n="messageAnalyzerText">Paste an example message. Do not include private information.</p>
+                <label for="messageInput" class="sr-only" data-i18n="messageAnalyzer">Message analyzer</label>
+                <textarea id="messageInput" rows="6" placeholder="Paste a sample message here..." data-i18n-placeholder="messagePlaceholder"></textarea>
+                <div class="button-row">
+                    <button id="messageButton" class="primary-button" data-i18n="analyzeMessage">Analyze message</button>
+                    <span class="muted">Ctrl + Enter</span>
+                </div>
+                <div class="examples">
+                    <span class="muted" data-i18n="examples">Examples:</span>
+                    <button class="chip" data-msg="0">RU · <span data-i18n="exBlocked">card blocked</span></button>
+                    <button class="chip" data-msg="1">TJ · Шумо бурдед!</button>
+                    <button class="chip" data-msg="2">UZ · Kartangiz bloklandi</button>
+                    <button class="chip" data-msg="3" data-i18n="exRelative">“Mom, new number”</button>
+                    <button class="chip" data-msg="4" data-i18n="exApk">Fake bank app (.apk)</button>
+                    <button class="chip" data-msg="5" data-i18n="exNormal">✓ Normal message</button>
+                </div>
+                <div id="messageResult" class="result-box wide hidden" aria-live="polite"></div>
+                <p class="disclaimer" data-i18n="phishingDisclaimer">This is a basic pattern checker, not a guarantee that a message is safe or fraudulent.</p>
+            </div>
+        </section>
+
+        <!-- MESSENGER SHIELD -->
+        <section id="messengerPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="imTitle">Messenger Shield</h2>
+                    <p data-i18n="imSubtitle">Check chat messages and secure your Telegram, WhatsApp and imo accounts.</p>
+                </div>
+                <span class="tag cyan-tag">TELEGRAM · WHATSAPP · IMO</span>
+            </div>
+
+            <div class="panel">
+                <h3 data-i18n="imAnalyzer">Chat message check</h3>
+                <p class="muted" data-i18n="imAnalyzerText">Paste a message you received in a messenger. Do not include private information.</p>
+
+                <div class="field-row">
+                    <label for="imApp" class="field-label" data-i18n="imAppLabel">Messenger</label>
+                    <select id="imApp">
+                        <option value="telegram">Telegram</option>
+                        <option value="whatsapp">WhatsApp</option>
+                        <option value="imo">imo</option>
+                        <option value="other" data-i18n="imAppOther">Other</option>
+                    </select>
+                </div>
+
+                <label for="imInput" class="sr-only" data-i18n="imAnalyzer">Chat message check</label>
+                <textarea id="imInput" rows="5" placeholder="Paste a message from the chat..." data-i18n-placeholder="imPlaceholder"></textarea>
+
+                <div class="context-checks">
+                    <label><input type="checkbox" id="imCtxUnknown"><span data-i18n="imCtxUnknown">An unknown account or number is writing</span></label>
+                    <label><input type="checkbox" id="imCtxFriend"><span data-i18n="imCtxFriend">A friend, but writes unusually (account may be hacked)</span></label>
+                    <label><input type="checkbox" id="imCtxFile"><span data-i18n="imCtxFile">A file or app was attached</span></label>
+                </div>
+
+                <div class="button-row">
+                    <button id="imButton" class="primary-button" data-i18n="imAnalyze">Check message</button>
+                    <span class="muted">Ctrl + Enter</span>
+                </div>
+                <div class="examples">
+                    <span class="muted" data-i18n="examples">Examples:</span>
+                    <button class="chip" data-im="0" data-i18n="imEx0">“Send me the code”</button>
+                    <button class="chip" data-im="1" data-i18n="imEx1">TJ · Voting</button>
+                    <button class="chip" data-im="2" data-i18n="imEx2">Premium gift</button>
+                    <button class="chip" data-im="3" data-i18n="imEx3">Work from home</button>
+                    <button class="chip" data-im="4" data-i18n="imEx4">File .pdf.exe</button>
+                    <button class="chip" data-im="5" data-i18n="imEx5">✓ Normal message</button>
+                </div>
+                <div id="imResult" class="result-box wide hidden" aria-live="polite"></div>
+                <p class="disclaimer" data-i18n="imDisclaimer">This is a local pattern checker. It does not connect to messengers and does not read your chats.</p>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3 data-i18n="imSettings">Account protection settings</h3>
+                        <p data-i18n="imSettingsText">Tick what is already turned on. Menu names may differ slightly between app versions.</p>
+                    </div>
+                    <div class="header-actions">
+                        <span id="imTotalProgress" class="tag">0 / 18</span>
+                        <span id="imProgress" class="tag">0 / 6</span>
+                    </div>
+                </div>
+                <div class="seg-tabs" role="tablist" aria-label="Messenger">
+                    <button type="button" role="tab" data-im-tab="telegram">Telegram</button>
+                    <button type="button" role="tab" data-im-tab="whatsapp">WhatsApp</button>
+                    <button type="button" role="tab" data-im-tab="any" data-i18n="imTabAny">imo and others</button>
+                </div>
+                <div id="imChecklist" class="checklist rich-checklist" role="tabpanel"></div>
+            </div>
+
+            <div class="panel">
+                <h3 data-i18n="imHackedTitle">If the account was already hijacked</h3>
+                <ol class="steps-list">
+                    <li data-i18n="imHacked1"></li>
+                    <li data-i18n="imHacked2"></li>
+                    <li data-i18n="imHacked3"></li>
+                    <li data-i18n="imHacked4"></li>
+                    <li data-i18n="imHacked5"></li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- PAYMENT CHECK -->
+        <section id="paymentPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="payTitle">Payment Check</h2>
+                    <p data-i18n="paySubtitle">Check a transfer before you send money, and check an SMS about incoming money.</p>
+                </div>
+                <span class="tag cyan-tag" data-i18n="payTag">NO CARD DATA NEEDED</span>
+            </div>
+
+            <div class="panel">
+                <h3 data-i18n="payBeforeTitle">Before you send money</h3>
+                <p class="muted" data-i18n="payBeforeText">Tick everything that matches your situation. Never enter card numbers, PIN, CVV or SMS codes here.</p>
+
+                <div class="pay-fields">
+                    <div class="field-row">
+                        <label for="payAmount" class="field-label" data-i18n="payAmount">Amount, TJS</label>
+                        <input id="payAmount" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+                    </div>
+                    <div class="field-row grow">
+                        <label for="payLink" class="field-label" data-i18n="payLinkLabel">Payment link, if you were sent one</label>
+                        <input id="payLink" type="text" placeholder="https://..." autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+
+                <div id="payFlags" class="checklist rich-checklist pay-flags"></div>
+
+                <div class="button-row">
+                    <button id="payButton" class="primary-button" data-i18n="payAnalyze">Assess transfer risk</button>
+                    <button id="payReset" class="text-button" type="button" data-i18n="payReset">Reset</button>
+                </div>
+                <div class="examples">
+                    <span class="muted" data-i18n="examples">Examples:</span>
+                    <button class="chip" data-pay-case="0" data-i18n="payEx0">A call “from the bank”</button>
+                    <button class="chip" data-pay-case="1" data-i18n="payEx1">Prepayment on Instagram</button>
+                    <button class="chip" data-pay-case="2" data-i18n="payEx2">A friend asks on Telegram</button>
+                </div>
+                <div id="payResult" class="result-box wide hidden" aria-live="polite"></div>
+            </div>
+
+            <div class="panel">
+                <h3 data-i18n="smsTitle">Check an incoming payment message</h3>
+                <p class="muted" data-i18n="smsText">Someone says they sent you money and shows an SMS or receipt? Paste the text and say where it came from.</p>
+
+                <div class="field-row">
+                    <label for="smsSender" class="field-label" data-i18n="smsSenderLabel">Where did it come from</label>
+                    <select id="smsSender">
+                        <option value="bank" data-i18n="smsSenderBank">SMS from the bank’s name (Alif, Eskhata…)</option>
+                        <option value="phone" data-i18n="smsSenderPhone">SMS from an ordinary number</option>
+                        <option value="messenger" data-i18n="smsSenderMessenger">Messenger message</option>
+                        <option value="screenshot" data-i18n="smsSenderScreenshot">Screenshot or photo of a receipt</option>
+                    </select>
+                </div>
+                <label for="smsInput" class="sr-only" data-i18n="smsTitle">Check an incoming payment message</label>
+                <textarea id="smsInput" rows="4" placeholder="Paste the message text..." data-i18n-placeholder="smsPlaceholder"></textarea>
+                <div class="button-row">
+                    <button id="smsButton" class="primary-button" data-i18n="smsAnalyze">Check message</button>
+                </div>
+                <div class="examples">
+                    <span class="muted" data-i18n="examples">Examples:</span>
+                    <button class="chip" data-sms="0" data-i18n="smsEx0">“Payment awaits confirmation”</button>
+                    <button class="chip" data-sms="1" data-i18n="smsEx1">“Sent by mistake, return it”</button>
+                    <button class="chip" data-sms="2" data-i18n="smsEx2">✓ Normal bank SMS</button>
+                </div>
+                <div id="smsResult" class="result-box wide hidden" aria-live="polite"></div>
+                <p class="disclaimer" data-i18n="payDisclaimer">The assessment uses local rules and does not connect to banks. Only your bank app shows whether money has really arrived.</p>
+            </div>
+
+            <div class="panel">
+                <h3 data-i18n="payRulesTitle">Golden rules of safe payments</h3>
+                <ul class="rules-list">
+                    <li data-i18n="payRule1"></li>
+                    <li data-i18n="payRule2"></li>
+                    <li data-i18n="payRule3"></li>
+                    <li data-i18n="payRule4"></li>
+                    <li data-i18n="payRule5"></li>
+                    <li data-i18n="payRule6"></li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- STEGO & DEEPFAKE LAB (ЕЩЁ ОДНА ВАУ-ФИЧА ДЛЯ ЖЮРИ!) -->
+        <section id="cryptoLabPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="labTitle">Steganography & Deepfake Lab</h2>
+                    <p data-i18n="labSubtitle">Hide secret watermarks in plain text using invisible Zero-Width Unicode characters & check AI Deepfake red flags.</p>
+                </div>
+                <span class="tag purple-tag">CYBER FORENSICS</span>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <h3 data-i18n="stegoEncodeTitle">🕵️ Hide Secret Text (Zero-Width Steganography)</h3>
+                    <p class="muted" data-i18n="stegoEncodeDesc">Embed an invisible message inside normal cover text. Visually it looks completely ordinary!</p>
+                    <div class="field-row">
+                        <label class="field-label" data-i18n="stegoCoverLabel">Cover text (visible to everyone)</label>
+                        <input id="stegoCover" type="text" value="Привет! Встречаемся завтра в 15:00.">
+                    </div>
+                    <div class="field-row">
+                        <label class="field-label" data-i18n="stegoSecretLabel">Secret message (hidden inside)</label>
+                        <input id="stegoSecret" type="text" placeholder="Например: Код доступа 7749" data-i18n-placeholder="stegoSecretPh">
+                    </div>
+                    <div class="button-row" style="margin-top:14px;">
+                        <button id="stegoEncodeBtn" class="primary-button" type="button" data-i18n="stegoEncodeBtn">Encrypt into Text</button>
+                        <button id="stegoCopyBtn" class="chip hidden" type="button" data-i18n="copyBtn">📋 Copy</button>
+                    </div>
+                    <div id="stegoEncodedBox" class="result-box hidden"></div>
+                </div>
+
+                <div class="panel">
+                    <h3 data-i18n="stegoDecodeTitle">🔍 Detect & Extract Hidden Watermark</h3>
+                    <p class="muted" data-i18n="stegoDecodeDesc">Paste any suspicious text to check if invisible Zero-Width characters are hiding inside it.</p>
+                    <textarea id="stegoDecodeInput" rows="4" placeholder="Вставь сюда текст для проверки на скрытые символы..." data-i18n-placeholder="stegoDecodePh"></textarea>
+                    <button id="stegoDecodeBtn" class="primary-button" type="button" data-i18n="stegoDecodeBtn">Scan for Hidden Data</button>
+                    <div id="stegoDecodedBox" class="result-box hidden"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3 data-i18n="dfTitle">🎭 AI Deepfake & Voice Clone Detector Checklist</h3>
+                <p class="muted" data-i18n="dfDesc">Scammers now use AI to clone voices of relatives or bosses in 3 seconds. Tick signs you notice in a call or video:</p>
+                <div id="dfFlags" class="checklist rich-checklist pay-flags" style="margin-top:14px;"></div>
+                <button id="dfAnalyzeBtn" class="primary-button" type="button" data-i18n="dfBtn">Evaluate Deepfake Probability</button>
+                <div id="dfResult" class="result-box wide hidden"></div>
+            </div>
+        </section>
+
+        <!-- SCAM TRAINER: телефон с сообщениями -->
+        <section id="trainerPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="trTitle">Scam Trainer</h2>
+                    <p data-i18n="trSubtitle">Messages arrive on the phone. Decide: scammer or safe?</p>
+                </div>
+                <span class="tag purple-tag" id="trBestTag">BEST 0</span>
+            </div>
+
+            <div class="trainer-layout">
+                <div class="phone ch-sms" id="trPhone">
+                    <div class="phone-notch" aria-hidden="true"></div>
+                    <div class="phone-status" aria-hidden="true">
+                        <span id="trClock">10:42</span>
+                        <span>5G ▮▮▮ 87%</span>
+                    </div>
+                    <div class="phone-app">
+                        <span class="phone-back" aria-hidden="true">‹</span>
+                        <span class="phone-avatar" id="trAvatar">?</span>
+                        <span class="phone-contact">
+                            <strong id="trFrom">CYBERGUARD X</strong>
+                            <small id="trSub"></small>
+                        </span>
+                        <span class="phone-channel" id="trChannel"></span>
+                    </div>
+                    <div class="phone-chat" id="trChat" aria-live="polite"></div>
+                    <div class="phone-actions" id="trActions"></div>
+                </div>
+
+                <div class="trainer-side">
+                    <div class="trainer-stats">
+                        <div class="metric-card">
+                            <span data-i18n="trRoundLabel">Round</span>
+                            <strong id="trRound">0 / 0</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span data-i18n="trScoreLabel">Score</span>
+                            <strong class="cyan" id="trScore">0</strong>
+                        </div>
+                        <div class="metric-card">
+                            <span data-i18n="trStreakLabel">Streak</span>
+                            <strong class="orange-text" id="trStreak">0</strong>
+                        </div>
+                    </div>
+                    <div class="panel trainer-feedback" id="trFeedback" aria-live="polite"></div>
+                </div>
+            </div>
+            <div class="confetti-layer" id="trConfetti" aria-hidden="true"></div>
+        </section>
+
+        <!-- QUALITY LAB: самопроверка движка -->
+        <section id="qualityLabPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="qlabTitle">Quality Lab</h2>
+                    <p data-i18n="qlabSubtitle">The detection engine is tested live in your browser on a reference set of real scam and normal messages.</p>
+                </div>
+                <span class="tag cyan-tag">SELF-TEST</span>
+            </div>
+
+            <div class="metric-grid" id="labMetrics"></div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <div>
+                        <h3 data-i18n="qlabByLang">Results by language</h3>
+                        <p id="labSummary"></p>
+                    </div>
+                    <button id="labRun" class="primary-button" type="button" data-i18n="qlabRun">Run again</button>
+                </div>
+                <div id="labLangs" class="lab-langs"></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-heading">
+                    <h3 data-i18n="qlabCasesTitle">All test messages</h3>
+                    <label for="labFilter" class="sr-only" data-i18n="qlabCasesTitle">All test messages</label>
+                    <select id="labFilter">
+                        <option value="all" data-i18n="qlabFilterAll">All</option>
+                        <option value="errors" data-i18n="qlabFilterErrors">Errors only</option>
+                        <option value="scam" data-i18n="qlabFilterScam">Scam</option>
+                        <option value="safe" data-i18n="qlabFilterSafe">Safe</option>
+                    </select>
+                </div>
+                <div id="labCases" class="lab-cases"></div>
+                <p class="disclaimer" data-i18n="qlabDisclaimer">A message counts as “caught” if the risk is 30% or higher. Errors are shown honestly.</p>
+            </div>
+        </section>
+
+        <!-- CYBER ACADEMY + ИМЕННОЙ СЕРТИФИКАТ -->
+        <section id="academyPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="academyTitle">Cyber Academy</h2>
+                    <p data-i18n="academySubtitle">Test your cybersecurity knowledge & earn your official CyberGuard X Certificate.</p>
+                </div>
+                <span class="tag purple-tag" id="quizScore">0 POINTS</span>
+            </div>
+
+            <div class="panel quiz-panel">
+                <div class="quiz-progress">
+                    <span id="quizNumber">QUESTION 1 / 11</span>
+                    <div class="progress-track"><div id="quizProgressBar"></div></div>
+                </div>
+                <h3 id="quizQuestion"></h3>
+                <div id="quizVisualBox" class="quiz-visual hidden"></div>
+                <div id="quizAnswers" class="quiz-answers"></div>
+                <div id="quizFeedback" class="quiz-feedback" aria-live="polite"></div>
+
+                <!-- Генератор именного сертификата после прохождения теста -->
+                <div id="certBox" class="cert-box hidden">
+                    <h4 data-i18n="certTitle">🎓 Congratulations! Download your Cyber Defender Certificate</h4>
+                    <div class="input-row" style="margin:12px 0;">
+                        <input id="certUserName" type="text" placeholder="Enter your full name..." data-i18n-placeholder="certNamePh">
+                        <button id="downloadCertBtn" class="primary-button" type="button" data-i18n="certBtn">🏆 Download Certificate</button>
+                    </div>
+                </div>
+
+                <button id="nextQuestion" class="primary-button" disabled>Next question →</button>
+            </div>
+        </section>
+
+        <!-- CYBER ASSISTANT -->
+        <section id="assistantPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="assistantTitle">Cyber Assistant</h2>
+                    <p data-i18n="assistantSubtitle">A local cybersecurity learning assistant.</p>
+                </div>
+                <span class="tag cyan-tag" data-i18n="assistantTag">OFFLINE HELP</span>
+            </div>
+
+            <div class="panel chat-panel">
+                <div class="chat-header">
+                    <div class="assistant-avatar" aria-hidden="true">✧</div>
+                    <div>
+                        <strong>CYBER ASSISTANT</strong>
+                        <small data-i18n="assistantOffline">Offline knowledge base</small>
+                    </div>
+                </div>
+                <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+                <div class="examples chat-chips">
+                    <button class="chip" data-ask="qPassword" data-i18n="qPassword">Strong password?</button>
+                    <button class="chip" data-ask="qSms" data-i18n="qSms">Bank asks for an SMS code</button>
+                    <button class="chip" data-ask="qTelegram" data-i18n="qTelegram">Protect Telegram / WhatsApp</button>
+                    <button class="chip" data-ask="qSafeAcc" data-i18n="qSafeAcc">“Safe account” & AnyDesk</button>
+                    <button class="chip" data-ask="qDeepfake" data-i18n="qDeepfake">AI Voice Clone / Deepfake</button>
+                    <button class="chip" data-ask="qApk" data-i18n="qApk">App from a link (.apk)</button>
+                    <button class="chip" data-ask="qWifi" data-i18n="qWifi">Public Wi-Fi</button>
+                </div>
+                <div class="chat-input-row">
+                    <label for="chatInput" class="sr-only" data-i18n="chatPlaceholder">Ask a cybersecurity question...</label>
+                    <input id="chatInput" type="text" placeholder="Ask a cybersecurity question..." data-i18n-placeholder="chatPlaceholder">
+                    <button id="chatButton" class="primary-button" aria-label="Send">➤</button>
+                </div>
+                <p class="disclaimer" data-i18n="assistantDisclaimer">This assistant uses a small local knowledge base. It is not a connected AI service.</p>
+            </div>
+        </section>
+
+
+        <!-- WI-FI & BLUETOOTH SHIELD -->
+        <section id="wirelessPage" class="page">
+            <div class="section-heading">
+                <div>
+                    <h2 data-i18n="wlTitle">Wi-Fi & Bluetooth Shield</h2>
+                    <p data-i18n="wlSubtitle">Check Wi-Fi network names, IPs, and security settings, and analyze Bluetooth devices by name or address.</p>
+                </div>
+                <span class="tag cyan-tag">WI-FI · BLUETOOTH · SCANNER</span>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <h3 data-i18n="wlWifiCheckTitle">📶 Wi-Fi Network & IP / Gateway Checker</h3>
+                    <p class="muted" data-i18n="wlWifiCheckDesc">Enter a Wi-Fi name (SSID) or IP address or router gateway, and choose security parameters to see if it looks risky.</p>
+
+                    <div class="field-row">
+                        <label for="wifiSsidInput" class="field-label" data-i18n="wlWifiNameLabel">Wi-Fi name (SSID) or address</label>
+                        <input id="wifiSsidInput" type="text" placeholder="e.g. Free_Airport_WiFi or 192.168.1.1" data-i18n-placeholder="wlWifiNamePh" autocomplete="off" spellcheck="false">
+                    </div>
+
+                    <div class="field-row">
+                        <label for="wifiIpInput" class="field-label" data-i18n="wlWifiIpLabel">IP address / Gateway / MAC (optional)</label>
+                        <input id="wifiIpInput" type="text" placeholder="e.g. 10.0.0.1 or 172.16.44.9" data-i18n-placeholder="wlWifiIpPh" autocomplete="off" spellcheck="false">
+                    </div>
+
+                    <div class="field-row">
+                        <label for="wifiSecSelect" class="field-label" data-i18n="wlWifiSecLabel">Encryption / Portal type</label>
+                        <select id="wifiSecSelect">
+                            <option value="wpa3" data-i18n="wlSecWpa3">WPA3 / WPA2 Protected</option>
+                            <option value="open" data-i18n="wlSecOpen">Open (No password / Free Wi-Fi)</option>
+                            <option value="captive" data-i18n="wlSecCaptive">Captive portal asking for login/password/SMS</option>
+                            <option value="wep" data-i18n="wlSecWep">WEP / Outdated encryption</option>
+                        </select>
+                    </div>
+
+                    <div class="context-checks" style="margin-top:14px;">
+                        <label><input type="checkbox" id="wifiCtxClone"><span data-i18n="wlWifiCloneCtx">Name mimics a nearby bank, café, hotel, or airport</span></label>
+                        <label><input type="checkbox" id="wifiCtxNoVpn"><span data-i18n="wlWifiNoVpnCtx">Planning to open banking or enter passwords without VPN</span></label>
+                    </div>
+
+                    <div class="button-row">
+                        <button id="wifiAnalyzeBtn" class="primary-button" type="button" data-i18n="wlWifiBtn">Check Wi-Fi</button>
+                    </div>
+
+                    <div class="examples">
+                        <span class="muted" data-i18n="examples">Examples:</span>
+                        <button class="chip" type="button" data-wifi-ex="0">Free_Airport_WiFi</button>
+                        <button class="chip" type="button" data-wifi-ex="1">Alif_Bank_Guest_WiFi</button>
+                        <button class="chip" type="button" data-wifi-ex="2">Home_Router_WPA3</button>
+                    </div>
+
+                    <div id="wifiResultBox" class="result-box wide hidden" aria-live="polite"></div>
+                </div>
+
+                <div class="panel">
+                    <h3 data-i18n="wlBtCheckTitle">🔵 Bluetooth Device & Pairing Checker</h3>
+                    <p class="muted" data-i18n="wlBtCheckDesc">Enter a Bluetooth device name or address/ID and select how the connection or pairing request looks.</p>
+
+                    <div class="field-row">
+                        <label for="btNameInput" class="field-label" data-i18n="wlBtNameLabel">Bluetooth device name or MAC / ID</label>
+                        <input id="btNameInput" type="text" placeholder="e.g. Unknown_Device or AA:BB:CC:11:22:33" data-i18n-placeholder="wlBtNamePh" autocomplete="off" spellcheck="false">
+                    </div>
+
+                    <div class="field-row">
+                        <label for="btModeSelect" class="field-label" data-i18n="wlBtModeLabel">Request / Visibility mode</label>
+                        <select id="btModeSelect">
+                            <option value="known_pair" data-i18n="wlBtKnownPair">Known headset / car paired in settings</option>
+                            <option value="unsolicited_pair" data-i18n="wlBtUnsolicitedPair">Unexpected pairing / PIN request</option>
+                            <option value="file_airdrop" data-i18n="wlBtFileTransfer">Unknown sender sending file / AirDrop</option>
+                            <option value="open_discoverable" data-i18n="wlBtDiscoverable">Always visible (“Everyone”) in public place</option>
+                        </select>
+                    </div>
+
+                    <div class="context-checks" style="margin-top:14px;">
+                        <label><input type="checkbox" id="btCtxStranger"><span data-i18n="wlBtStrangerCtx">Unknown device name or unfamiliar address/ID</span></label>
+                        <label><input type="checkbox" id="btCtxPublic"><span data-i18n="wlBtPublicCtx">Happening in a crowded public place or transport</span></label>
+                    </div>
+
+                    <div class="button-row">
+                        <button id="btAnalyzeBtn" class="primary-button" type="button" data-i18n="wlBtBtn">Check Bluetooth</button>
+                    </div>
+
+                    <div class="examples">
+                        <span class="muted" data-i18n="examples">Examples:</span>
+                        <button class="chip" type="button" data-bt-ex="0">Unknown_iPhone_AirDrop</button>
+                        <button class="chip" type="button" data-bt-ex="1">Keylogger_BLE_#88</button>
+                        <button class="chip" type="button" data-bt-ex="2">Sony_WH1000_XM5</button>
+                    </div>
+
+                    <div id="btResultBox" class="result-box wide hidden" aria-live="polite"></div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3 data-i18n="wlRadarTitle">📡 Nearby Signal & Beacon Radar (Interactive Simulator)</h3>
+                <p class="muted" data-i18n="wlRadarDesc">Tap any detected Wi-Fi network or Bluetooth device to inspect risk signals and decide whether to connect, block, or disable radio.</p>
+                <div id="wlBeaconList" class="wl-beacon-grid"></div>
+                <div id="wlBeaconInspector" class="result-box wide hidden"></div>
+            </div>
+
+            <div class="panel">
+                <h3 data-i18n="wlCheckTitle">🛡️ Wi-Fi & Bluetooth Safety Checklist</h3>
+                <p class="muted" data-i18n="wlCheckDesc">Tick the protections you follow on public networks and mobile devices:</p>
+                <div id="wlChecklist" class="checklist rich-checklist pay-flags"></div>
+                <div class="button-row" style="margin-top:14px;">
+                    <button id="wlScoreBtn" class="primary-button" type="button" data-i18n="wlEvalBtn">Calculate Wireless Defense Score</button>
+                </div>
+                <div id="wlScoreBox" class="result-box wide hidden"></div>
+            </div>
+        </section>
+
+        <footer>
+            <span>CYBERGUARD X © 2026</span>
+            <button class="footer-link" type="button" data-go="qualityLabPage">🧪 <span data-i18n="qlabTitle">Quality Lab</span></button>
+            <span data-i18n="footerText">Educational cybersecurity demonstration platform</span>
+        </footer>
+
+    </main>
+</div>
+
+<!-- Всплывающее уведомление о разблокировке достижения -->
+<div id="achievementToast" class="achievement-toast hidden" role="status" aria-live="polite">
+    <span class="toast-icon" id="toastIcon">🏅</span>
+    <div>
+        <small data-i18n="badgeUnlocked">ACHIEVEMENT UNLOCKED!</small>
+        <strong id="toastTitle">First Scan</strong>
+    </div>
+</div>
+
+<script src="app.js"></script>
+<script src="guard-plus.js"></script>
+<script src="radar-v4.js"></script>
+<script src="wow-features.js"></script>
+<script src="wireless-lab.js"></script>
+<script src="trainer.js"></script>
+<script src="quality-lab.js"></script>
+<script src="report-police.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+}
+</script>
+</body>
+</html>
